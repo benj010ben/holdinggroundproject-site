@@ -27,6 +27,11 @@ GOAL_S = f'${GOAL:,}'
 
 DOOR = door_svg(26)
 
+# Cache-busting version for site.css / site.js: /assets/* is cached for a day, so the
+# link changes whenever either file changes and browsers fetch the new copy.
+import hashlib
+ASSET_V = hashlib.sha1(b''.join(open(os.path.join(SRC, f), 'rb').read() for f in ('site.css', 'site.js'))).hexdigest()[:8]
+
 
 def head(title, desc, path, og_title=None, jsonld=None, robots='index, follow'):
     url = SITE + path
@@ -66,9 +71,9 @@ def head(title, desc, path, og_title=None, jsonld=None, robots='index, follow'):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/unbounded-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <script>document.documentElement.classList.add("js")</script>
-<script src="/assets/site.js" defer></script>{ld}
+<script src="/assets/site.js?v={ASSET_V}" defer></script>{ld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
