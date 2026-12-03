@@ -1,0 +1,21 @@
+{
+  "name": "Holding Ground",
+  "short_name": "Holding Ground",
+  "description": "Private, low-barrier places to live in Durango, Colorado. Your own door that locks.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#070B1A",
+  "theme_color": "#070B1A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
